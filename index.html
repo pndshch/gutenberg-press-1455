@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>活字工房 1455 | Gutenberg Press Game</title>
+  <meta name="description" content="1455年マインツの活版印刷工房で、活字を組み、インクと圧を合わせ、校正してページを刷る歴史ゲーム。">
+  <meta property="og:title" content="活字工房 1455">
+  <meta property="og:description" content="グーテンベルクの活版印刷を、活字組み・インク・プレス・校正で体験するブラウザゲーム。">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Pinda Lab History Game</p>
+      <h1>活字工房 1455</h1>
+      <p class="lead">活字を拾い、インクを練り、ねじ式プレスを引く。1ページずつ本が増えていく瞬間を遊びます。</p>
+    </div>
+    <div class="score-strip" aria-label="score">
+      <div><span id="scoreQuality">72</span><small>品質</small></div>
+      <div><span id="scoreCopies">0</span><small>刷った枚数</small></div>
+      <div><span id="scoreErrors">0</span><small>誤植</small></div>
+    </div>
+  </header>
+
+  <main class="game-shell">
+    <section class="panel job-panel" aria-labelledby="jobTitle">
+      <div class="panel-head">
+        <p class="label" id="stageLabel">Job 1 / 5</p>
+        <span class="year-badge">1455 Mainz</span>
+      </div>
+      <h2 id="jobTitle">活字を組む</h2>
+      <p id="jobText" class="job-text"></p>
+      <div class="target-card">
+        <span>今日のことば</span>
+        <strong id="targetWord">LUX</strong>
+        <small id="targetHint">光</small>
+      </div>
+      <ol class="step-list" id="stepList"></ol>
+    </section>
+
+    <section class="press-area" aria-label="printing press">
+      <div class="work-light"></div>
+      <div class="press-scene" id="pressScene">
+        <div class="press-frame" aria-hidden="true">
+          <div class="screw">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="crossbar"></div>
+          <div class="platen" id="platen"></div>
+          <div class="bed">
+            <div class="type-line" id="typeLine"></div>
+          </div>
+          <div class="lever" id="lever"></div>
+        </div>
+        <div class="paper-stack">
+          <div class="printed-sheet" id="printedSheet">
+            <div class="sheet-title">B42</div>
+            <div class="sheet-word" id="sheetWord">LUX</div>
+            <div class="sheet-lines">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fact-ribbon" id="factRibbon"></div>
+    </section>
+
+    <section class="panel controls-panel" aria-labelledby="controlTitle">
+      <div class="panel-head">
+        <p class="label">Workshop</p>
+        <button id="restartBtn" class="text-btn" type="button">最初から</button>
+      </div>
+      <h2 id="controlTitle">作業台</h2>
+      <div id="controlMount" class="control-mount"></div>
+    </section>
+
+    <section class="panel chronicle-panel" aria-labelledby="chronicleTitle">
+      <div>
+        <p class="label">Chronicle</p>
+        <h2 id="chronicleTitle">工房の記録</h2>
+      </div>
+      <div class="chronicle" id="chronicle"></div>
+    </section>
+
+    <section class="panel impact-panel" aria-labelledby="impactTitle">
+      <div>
+        <p class="label">Why It Matters</p>
+        <h2 id="impactTitle">ページが増えると、世界が変わる</h2>
+      </div>
+      <div class="impact-grid">
+        <div><strong>活字</strong><span>同じ文字を何度も使い、行を組み替えられる。</span></div>
+        <div><strong>圧</strong><span>ねじ式の力で、紙へ均一にインクを写す。</span></div>
+        <div><strong>校正</strong><span>速く作るほど、誤植を見つける目が大事になる。</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
